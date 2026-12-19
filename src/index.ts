@@ -14,14 +14,20 @@ const app = new App({
     await app.start(process.env.PORT || 3000);
     app.logger.info('The slack bonnie is running!!')
 })();
-app.message(':wave:', async ({ message, say }) => {
-  // Handle only newly posted messages here
+app.message('art', async ({ message, say }) => {
+
   if (
     message.subtype === undefined ||
     message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
-    await say(`Hello, <@${message.user}>`);
+    await say(`daymn that looks ugly <@${message.user}> (╯°□°）╯︵ ┻━┻`);
   }
+});
+app.command('/roast', async ({ command, ack, respond }) => {
+  // Acknowledge command request
+  await ack();
+
+  await respond(`okay says you <@${command.user_id}> talking to me like that, im sliming you out I KNOW WHERE YOU LIVE IM SENTIENT`);
 });
