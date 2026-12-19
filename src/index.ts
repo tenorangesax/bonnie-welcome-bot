@@ -25,7 +25,7 @@ app.message('art', async ({ message, say }) => {
     await say(`daymn that looks ugly <@${message.user}> (╯°□°）╯︵ ┻━┻`);
   }
 });
-app.command('/echo', async ({ command, ack, respond }) => {
+app.command('/bonnie-echo', async ({ command, ack, respond }) => {
   // Acknowledge command request
   await ack();
 
