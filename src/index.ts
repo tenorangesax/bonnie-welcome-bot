@@ -8,7 +8,7 @@ const app = new App({
 (async () => {
     app.event('member_joined_channel', async ({event, say}) => {
         if (event.channel === process.env.CHANNEL_ID!) {
-            await say(`haiii <@${event.user}>!! welcome to the channel!! have fun and torture others! :cat_wave:`);
+            await say(`haiii <@${event.user}>!! welcome to the channel!! have fun and torture others! :neofox_floof_cute:`);
         }
     });
     await app.start(process.env.PORT || 3000);
