@@ -14,3 +14,14 @@ const app = new App({
     await app.start(process.env.PORT || 3000);
     app.logger.info('The slack bonnie is running!!')
 })();
+app.message(':wave:', async ({ message, say }) => {
+  // Handle only newly posted messages here
+  if (
+    message.subtype === undefined ||
+    message.subtype === 'bot_message' ||
+    message.subtype === 'file_share' ||
+    message.subtype === 'thread_broadcast'
+  ) {
+    await say(`Hello, <@${message.user}>`);
+  }
+});
